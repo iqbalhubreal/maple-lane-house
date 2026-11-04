@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="css/style.css">
+</head><body>
+<title>Maple Lane House</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap">
+
+
+<canvas id="c" aria-label="Interactive 3D model of a two storey house with basement, garden and street"></canvas>
+<div id="ui">
+  <div class="bar">
+    <div><h1>Maple Lane House</h1><p>Two storeys, basement, garden, street</p></div>
+    <div class="btns"><button id="tour" aria-pressed="false">Start tour</button><button id="toggle" aria-expanded="true" aria-controls="sheet">Hide</button></div>
+  </div>
+  <div id="sheet">
+    <div class="time">
+      <label for="time">Time of day <output id="tout">15:30</output></label>
+      <input type="range" id="time" min="0" max="24" step="0.05" value="15.5">
+    </div>
+    <div><h2>Views</h2><div class="chips" id="views"></div></div>
+    <div>
+      <h2>Tour</h2>
+      <label class="sp" for="speed">Speed <output id="sout">1x</output></label>
+      <input type="range" id="speed" min="1" max="10" step="0.5" value="1">
+      </div>
+    <div>
+      <h2>Recording</h2>
+      <label class="sw"><input type="checkbox" id="L-rec">Record video</label>
+      <p class="hintp">Starts and stops whenever you tick it, during a tour or not.</p>
+      <div id="recres" hidden>
+        <video id="recvid" controls playsinline></video>
+        <div class="rbtns"><button id="recsave" class="chip">Save video</button><button id="recdel" class="chip">Discard</button></div>
+        <p id="recnote"></p>
+      </div>
+    </div>
+    <div>
+      <h2>Layers</h2>
+      <div class="layers">
+        <label class="sw"><input type="checkbox" id="L-roof" checked>Roof</label>
+        <label class="sw"><input type="checkbox" id="L-upper" checked>Upper floor</label>
+        <label class="sw"><input type="checkbox" id="L-ground" checked>Ground floor</label>
+        <label class="sw"><input type="checkbox" id="L-base" checked>Basement</label>
+        <label class="sw"><input type="checkbox" id="L-traffic" checked>Traffic</label>
+        <label class="sw"><input type="checkbox" id="L-orbit">Auto-orbit</label>
+        <label class="sw"><input type="checkbox" id="L-sound">Sound</label>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="rec" hidden>● Recording 0:00</div>
+<div id="where"><b>Exterior</b><span>Front of the house</span></div>
+<div id="hint">Drag to orbit, scroll to zoom, right-drag to pan</div>
+<div id="load">Building the house…</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+
+<script src="js/app.js"></script>
+</body></html>
